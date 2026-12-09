@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pastel Sky Typer — Kid's Typing Adventure (EN &amp; ไทย)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Decorative Pastel Sky Background Elements -->
+  <div class="sky-decor" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="twinkle twinkle-1">✦</div>
+    <div class="twinkle twinkle-2">★</div>
+    <div class="twinkle twinkle-3">✦</div>
+  </div>
+
+  <!-- ==================== HOME / LESSON MAP SCREEN ==================== -->
+  <main id="home-screen" class="screen active">
+    <header class="home-header">
+      <div class="brand-wrap">
+        <div class="mascot-badge" aria-hidden="true">
+          <svg viewBox="0 0 80 64" width="60" height="48">
+            <path d="M22 52h38a14 14 0 0 0 2-27.8A19 19 0 0 0 26 19a15 15 0 0 0-4 33z" fill="#FFFDF9" stroke="#D9CCF3" stroke-width="3"/>
+            <circle cx="33" cy="36" r="3" fill="#4A3F6B"/>
+            <circle cx="49" cy="36" r="3" fill="#4A3F6B"/>
+            <circle cx="28" cy="40" r="3.5" fill="#FFB7CE" opacity="0.75"/>
+            <circle cx="54" cy="40" r="3.5" fill="#FFB7CE" opacity="0.75"/>
+            <path d="M37 40q4 5 8 0" fill="none" stroke="#4A3F6B" stroke-width="2.6" stroke-linecap="round"/>
+            <polygon points="62,12 64,17 69,17 65,20 66.5,25 62,22 57.5,25 59,20 55,17 60,17" fill="#FFE082" stroke="#F6BD60" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="app-title">Pastel Sky Typer</h1>
+          <p class="app-subtitle">Catch falling words &amp; grow your typing superpowers! 🌈 ฝึกพิมพ์สัมผัสแสนสนุก</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="total-score-pill" title="Total best words across all lessons">
+          <span class="pill-icon">🌟</span>
+          <span>Best Total: <strong id="home-total-words">0</strong> Words</span>
+        </div>
+        <button id="home-sound-btn" class="icon-pill-btn" type="button" aria-label="Toggle sound">
+          🔊 Sound ON
+        </button>
+        <button id="reset-progress-btn" class="icon-pill-btn subtle-btn" type="button" title="Reset saved stars &amp; scores">
+          🔄 Reset
+        </button>
+      </div>
+    </header>
+
+    <!-- Language Lesson Selector & Pace Controls -->
+    <section class="controls-panel" aria-label="Lesson language and speed">
+      <div class="track-tabs" role="tablist" aria-label="Choose lesson language">
+        <button class="track-tab active" data-track="en" role="tab" aria-selected="true" type="button">
+          <span class="tab-emoji">🅰️</span>
+          <span class="tab-text">
+            <strong>English Lessons</strong>
+            <small>a s d f → Capitals!</small>
+          </span>
+        </button>
+        <button class="track-tab" data-track="th" role="tab" aria-selected="false" type="button">
+          <span class="tab-emoji">ก</span>
+          <span class="tab-text">
+            <strong>บทเรียนภาษาไทย</strong>
+            <small>ฟ ห ก ด → แชมป์ไทย!</small>
+          </span>
+        </button>
+        <button class="track-tab" data-track="mix" role="tab" aria-selected="false" type="button">
+          <span class="tab-emoji">🌈</span>
+          <span class="tab-text">
+            <strong>Mix: Eng + ไทย</strong>
+            <small>Both in Same Lesson!</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="speed-selector" aria-label="Falling speed">
+        <span class="speed-label">Speed:</span>
+        <button class="speed-btn" data-speed="slow" type="button">🐢 Slow</button>
+        <button class="speed-btn active" data-speed="normal" type="button">🐰 Normal</button>
+        <button class="speed-btn" data-speed="fast" type="button">🚀 Fast</button>
+      </div>
+    </section>
+
+    <!-- Finger Color Guide Banner -->
+    <section class="home-tip-bar">
+      <span class="tip-badge">💡 How to Play</span>
+      <span id="track-summary-text">
+        Start at <strong>Unit 1</strong> on standard home keys (<code>a s d f j k l ;</code>) and step up! Score +1 for every falling word you type correctly!
+      </span>
+    </section>
+
+    <!-- Progressive Units Grid -->
+    <section id="units-grid" class="units-grid" aria-label="Typing practice units"></section>
+  </main>
+
+  <!-- ==================== GAMEPLAY SCREEN ==================== -->
+  <section id="game-screen" class="screen" aria-label="Falling words typing game">
+    <!-- Top HUD -->
+    <header class="game-hud">
+      <div class="hud-left">
+        <button id="back-to-map-btn" class="hud-btn back-btn" type="button">
+          ⬅ Lessons
+        </button>
+        <div class="unit-badge-pill">
+          <span id="hud-unit-icon">🐣</span>
+          <div>
+            <div id="hud-unit-title" class="hud-unit-title">Unit 1</div>
+            <div id="hud-unit-keys" class="hud-unit-keys">f d j k</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div id="score-pill" class="score-showcase">
+          <span class="score-star">⭐</span>
+          <div class="score-text-group">
+            <span class="score-caption">CORRECT WORDS</span>
+            <span id="hud-score-words" class="score-number">0</span>
+          </div>
+        </div>
+
+        <div class="goal-progress-wrap" title="Unit word goal">
+          <div class="goal-label-row">
+            <span id="hud-goal-label">Goal: 0 / 12 Words</span>
+            <span id="hud-best-label" class="hud-best-tag">🏅 Best: 0</span>
+          </div>
+          <div class="goal-bar-track">
+            <div id="hud-goal-fill" class="goal-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div id="hud-hearts" class="hearts-box" aria-label="Lives remaining"></div>
+        <button id="game-speed-btn" class="hud-btn" type="button" title="Change falling speed">🐰 Normal</button>
+        <button id="toggle-kb-btn" class="hud-btn active-toggle" type="button" title="Show or hide finger keyboard">⌨️ Keys</button>
+        <button id="pause-btn" class="hud-btn" type="button" title="Pause game">⏸ Pause</button>
+        <button id="game-sound-btn" class="hud-btn" type="button" title="Toggle sound">🔊</button>
+      </div>
+    </header>
+
+    <!-- Sky Playfield where words fall -->
+    <div id="playfield" class="playfield">
+      <!-- Friendly Helper Notification (Caps Lock / Shift / Language Switch Hint) -->
+      <div id="helper-toast" class="helper-toast hidden" role="status" aria-live="polite"></div>
+
+      <!-- Falling Word Bubbles Container -->
+      <div id="bubbles-layer" class="bubbles-layer"></div>
+
+      <!-- Floating +1 Score & Confetti Effects Layer -->
+      <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+
+      <!-- Soft Pastel Meadow Ground -->
+      <div class="meadow-ground" aria-hidden="true">
+        <div class="meadow-flowers">✿ &nbsp; ❀ &nbsp; ✿ &nbsp; ❀ &nbsp; ✿ &nbsp; ❀ &nbsp; ✿</div>
+      </div>
+    </div>
+
+    <!-- Interactive Finger & Keyboard Helper -->
+    <footer id="keyboard-dock" class="keyboard-dock">
+      <div class="finger-helper-bar">
+        <div class="finger-instruction" id="finger-instruction">
+          <span class="finger-dot" id="active-finger-dot"></span>
+          <span id="finger-text">Place fingers on <strong>A S D F</strong> &amp; <strong>J K L ;</strong> — ready!</span>
+        </div>
+
+        <div class="finger-legend" aria-hidden="true">
+          <span class="legend-chip finger-lp">Pinky</span>
+          <span class="legend-chip finger-lr">Ring</span>
+          <span class="legend-chip finger-lm">Middle</span>
+          <span class="legend-chip finger-li">L-Index</span>
+          <span class="legend-chip finger-ri">R-Index</span>
+          <span class="legend-chip finger-rm">Middle</span>
+          <span class="legend-chip finger-rr">Ring</span>
+          <span class="legend-chip finger-rp">Pinky</span>
+        </div>
+      </div>
+
+      <div id="visual-keyboard" class="visual-keyboard" aria-label="On-screen finger guide keyboard"></div>
+    </footer>
+  </section>
+
+  <!-- ==================== MODAL OVERLAY (PAUSE / UNIT COMPLETE / TRY AGAIN) ==================== -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div id="modal-emoji" class="modal-emoji">🎉</div>
+      <h2 id="modal-title" class="modal-title">Unit Complete!</h2>
+      <div id="modal-stars" class="modal-stars"></div>
+      <p id="modal-subtitle" class="modal-subtitle">Awesome typing!</p>
+
+      <div class="modal-score-box">
+        <div class="modal-score-label">SCORE ACHIEVED</div>
+        <div class="modal-score-value"><span id="modal-word-count">0</span> Correct Words</div>
+        <div id="modal-best-note" class="modal-best-note">🏅 Best Score: 0 Words</div>
+      </div>
+
+      <div id="modal-buttons" class="modal-buttons"></div>
+    </div>
+  </div>
+
+  <script src="js/keyboardData.js"></script>
+  <script src="js/lessons.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
